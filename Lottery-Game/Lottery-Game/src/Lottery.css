@@ -1,0 +1,23 @@
+.ticket{
+    border: 1px solid pink;
+    border-radius: 14px;
+    height: 50px;
+    width: 400px;
+    margin-left: 350px;
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ticket span{
+    margin-right: 5px;
+}
+
+button{
+    border: 2px solid black;
+    border-radius: 5px;
+    background-color: white;
+    color: black;
+    padding: 8px;
+}
