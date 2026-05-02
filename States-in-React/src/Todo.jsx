@@ -8,6 +8,7 @@ export default function Todo() {
   let [newtodo, setnewtodo] = useState("");
 
   let addNewTask = () => {
+    if (newtodo.trim() === "") return;
     settodos((prevtodos) => {
       return [...prevtodos, { task: newtodo, id: uuidv4(), isDone: false }];
     });
@@ -67,12 +68,16 @@ export default function Todo() {
   let markAllAsDone = () => {
     settodos((prevtodos) => {
       return prevtodos.map((todo) => {
-          return {
-            ...todo,
-            isDone: true,
-          };
+        return {
+          ...todo,
+          isDone: true,
+        };
       });
     });
+  };
+
+  let deleteAllTasks = () => {
+    settodos([]);
   };
 
   return (
@@ -90,7 +95,11 @@ export default function Todo() {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            <span style={todo.isDone ? {textDecorationLine: "line-through"} : {}}>{todo.task}</span>
+            <span
+              style={todo.isDone ? { textDecorationLine: "line-through" } : {}}
+            >
+              {todo.task}
+            </span>
             &nbsp;&nbsp;&nbsp;
             <button onClick={() => deletetodo(todo.id)}>Delete</button>
             &nbsp;&nbsp;&nbsp;
@@ -105,6 +114,9 @@ export default function Todo() {
       <br />
       <br />
       <button onClick={markAllAsDone}>Mark All As Done</button>
+      <br />
+      <br />
+      <button onClick={deleteAllTasks}>Delete all Tasks</button>
     </div>
   );
 }
